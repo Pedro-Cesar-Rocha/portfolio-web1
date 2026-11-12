@@ -1,5 +1,7 @@
 import Hero from './components/Hero'
+import Method from './components/Method'
 import Nav from './components/Nav'
+import Services from './components/Services'
 
 export default function App() {
   return (
@@ -7,6 +9,8 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <Services />
+        <Method />
       </main>
     </>
   )
