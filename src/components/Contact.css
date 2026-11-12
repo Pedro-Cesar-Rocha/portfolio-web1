@@ -1,0 +1,53 @@
+.contact {
+  max-width: 640px;
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 0.95rem;
+}
+
+.contact__form input,
+.contact__form textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+  color: var(--text-h);
+  resize: vertical;
+}
+
+.contact__form input:focus,
+.contact__form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.contact__form button {
+  align-self: flex-start;
+}
+
+.contact__error {
+  color: #c0392b;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.contact__success {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
