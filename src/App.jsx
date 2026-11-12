@@ -1,3 +1,13 @@
+import Hero from './components/Hero'
+import Nav from './components/Nav'
+
 export default function App() {
-  return <main></main>
+  return (
+    <>
+      <Nav />
+      <main>
+        <Hero />
+      </main>
+    </>
+  )
 }
