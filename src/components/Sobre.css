@@ -28,10 +28,31 @@
   margin-top: 24px;
 }
 
-.about__links .btn {
+/* Botões das redes sociais, com as cores de cada marca */
+.social {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.social:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  filter: brightness(1.1);
+}
+
+.social--github {
+  background: #24292f;
+}
+
+.social--linkedin {
+  background: #0a66c2;
 }
 
 @media (max-width: 720px) {

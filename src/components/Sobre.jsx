@@ -1,4 +1,3 @@
-import { ExternalLink } from 'lucide-react'
 import { about, socialLinks } from '../data/content'
 import './Sobre.css'
 
@@ -15,10 +14,10 @@ export default function Sobre() {
           ))}
 
           <div className="about__links">
-            {socialLinks.map((link) => (
-              <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="btn">
-                {link.label}
-                <ExternalLink size={16} />
+            {socialLinks.map(({ label, href, icon: Icon, className }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" className={`social ${className}`}>
+                <Icon size={18} />
+                {label}
               </a>
             ))}
           </div>

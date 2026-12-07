@@ -8,6 +8,7 @@ import {
   Smartphone,
   Workflow,
 } from 'lucide-react'
+import { IconeGithub, IconeLinkedin } from '../components/IconesMarca'
 
 // Todos os textos do site ficam aqui.
 
@@ -17,8 +18,18 @@ export const brand = {
 }
 
 export const socialLinks = [
-  { label: 'GitHub', href: 'https://github.com/Pedro-Cesar-Rocha' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pedro-cesar-rocha-23ba792b8' },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/Pedro-Cesar-Rocha',
+    icon: IconeGithub,
+    className: 'social--github',
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/pedro-cesar-rocha-23ba792b8',
+    icon: IconeLinkedin,
+    className: 'social--linkedin',
+  },
 ]
 
 export const navLinks = [
