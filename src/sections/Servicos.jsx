@@ -1,5 +1,5 @@
 import { services } from '../data/content'
-import Cartao from './Cartao'
+import Cartao from '../components/Cartao'
 
 export default function Servicos() {
   return (

@@ -1,48 +1,22 @@
-import { useState } from 'react'
 import { estimator } from '../data/content'
+import { useOrcamento } from '../hooks/useOrcamento'
+import { formatarDinheiro } from '../utils/formatadores'
 import './Orcamento.css'
 
-const initialOptions = { type: 'site', pages: 5, extras: [], deadline: 'normal' }
-
-// formata um número como dinheiro: 1500 -> "R$ 1.500,00"
-function formatMoney(value) {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-}
-
 export default function Orcamento({ onRequest }) {
-  const [options, setOptions] = useState(initialOptions)
-
-  // os valores abaixo são calculados a partir do state a cada renderização
-  const type = estimator.types.find((item) => item.id === options.type)
-  const deadline = estimator.deadlines.find((item) => item.id === options.deadline)
-  const selectedExtras = estimator.extras.filter((extra) => options.extras.includes(extra.id))
-
-  const pagesPrice = (options.pages - 1) * estimator.pricePerPage
-  const extrasPrice = selectedExtras.reduce((sum, extra) => sum + extra.price, 0)
-  const subtotal = type.price + pagesPrice + extrasPrice
-  const total = subtotal * deadline.multiplier
-
-  function updateOption(name, value) {
-    setOptions({ ...options, [name]: value })
-  }
-
-  function toggleExtra(id) {
-    const extras = options.extras.includes(id)
-      ? options.extras.filter((item) => item !== id)
-      : [...options.extras, id]
-    updateOption('extras', extras)
-  }
-
-  function handleRequest() {
-    const lines = [
-      `Tipo: ${type.label}`,
-      `Páginas/telas: ${options.pages}`,
-      `Extras: ${selectedExtras.map((extra) => extra.label).join(', ') || 'nenhum'}`,
-      `Prazo: ${deadline.label}`,
-      `Estimativa do site: ${formatMoney(total)}`,
-    ]
-    onRequest(type.label, `Olá! Fiz uma simulação no site:\n${lines.join('\n')}\n\n`)
-  }
+  const {
+    options,
+    type,
+    deadline,
+    selectedExtras,
+    pagesPrice,
+    subtotal,
+    total,
+    updateOption,
+    toggleExtra,
+    reset,
+    montarMensagem,
+  } = useOrcamento()
 
   return (
     <section id="orcamento" className="section section--soft">
@@ -66,7 +40,7 @@ export default function Orcamento({ onRequest }) {
                     onClick={() => updateOption('type', item.id)}
                   >
                     {item.label}
-                    <small>a partir de {formatMoney(item.price)}</small>
+                    <small>a partir de {formatarDinheiro(item.price)}</small>
                   </button>
                 ))}
               </div>
@@ -95,7 +69,7 @@ export default function Orcamento({ onRequest }) {
                     onChange={() => toggleExtra(extra.id)}
                   />
                   {extra.label}
-                  <span>+ {formatMoney(extra.price)}</span>
+                  <span>+ {formatarDinheiro(extra.price)}</span>
                 </label>
               ))}
             </fieldset>
@@ -122,34 +96,38 @@ export default function Orcamento({ onRequest }) {
             <h3>Resumo</h3>
             <ul>
               <li>
-                {type.label} <span>{formatMoney(type.price)}</span>
+                {type.label} <span>{formatarDinheiro(type.price)}</span>
               </li>
               {pagesPrice > 0 && (
                 <li>
-                  {options.pages - 1} páginas a mais <span>{formatMoney(pagesPrice)}</span>
+                  {options.pages - 1} páginas a mais <span>{formatarDinheiro(pagesPrice)}</span>
                 </li>
               )}
               {selectedExtras.map((extra) => (
                 <li key={extra.id}>
-                  {extra.label} <span>{formatMoney(extra.price)}</span>
+                  {extra.label} <span>{formatarDinheiro(extra.price)}</span>
                 </li>
               ))}
               {deadline.multiplier > 1 && (
                 <li>
-                  Prazo urgente <span>{formatMoney(total - subtotal)}</span>
+                  Prazo urgente <span>{formatarDinheiro(total - subtotal)}</span>
                 </li>
               )}
             </ul>
 
             <p className="estimator__total">
               Total estimado
-              <strong>{formatMoney(total)}</strong>
+              <strong>{formatarDinheiro(total)}</strong>
             </p>
 
-            <button type="button" className="btn btn--primary" onClick={handleRequest}>
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() => onRequest(type.label, montarMensagem())}
+            >
               Pedir este orçamento
             </button>
-            <button type="button" className="estimator__reset" onClick={() => setOptions(initialOptions)}>
+            <button type="button" className="estimator__reset" onClick={reset}>
               Limpar escolhas
             </button>
           </aside>
