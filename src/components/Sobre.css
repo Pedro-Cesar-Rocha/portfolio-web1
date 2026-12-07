@@ -21,6 +21,19 @@
   max-width: 620px;
 }
 
+.about__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.about__links .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 @media (max-width: 720px) {
   .about {
     flex-direction: column;

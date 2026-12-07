@@ -16,6 +16,11 @@ export const brand = {
   email: 'pedryrk07@gmail.com',
 }
 
+export const socialLinks = [
+  { label: 'GitHub', href: 'https://github.com/Pedro-Cesar-Rocha' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pedro-cesar-rocha-23ba792b8' },
+]
+
 export const navLinks = [
   { href: '#servicos', label: 'Serviços' },
   { href: '#metodo', label: 'Como trabalho' },
@@ -102,5 +107,5 @@ export const projectTypes = estimator.types.map((type) => type.label)
 
 export const about = [
   'Sou Pedro Cesar Rocha, desenvolvedor e estudante de Sistemas de Informação. Gosto de entender como uma empresa funciona antes de propor uma solução, porque um bom software é aquele que se encaixa na rotina de quem usa.',
-  'Trabalho principalmente com desenvolvimento web, automações e dados.',
+  'Atualmente trabalho na Caixa Econômica Federal e também desenvolvo sistemas web, automações e painéis de dados.',
 ]
