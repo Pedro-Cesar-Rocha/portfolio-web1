@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { estimator } from '../data/content'
-import './Estimator.css'
+import './Orcamento.css'
 
 const initialOptions = { type: 'site', pages: 5, extras: [], deadline: 'normal' }
 
@@ -9,7 +9,7 @@ function formatMoney(value) {
   return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
 
-export default function Estimator({ onRequest }) {
+export default function Orcamento({ onRequest }) {
   const [options, setOptions] = useState(initialOptions)
 
   // os valores abaixo são calculados a partir do state a cada renderização

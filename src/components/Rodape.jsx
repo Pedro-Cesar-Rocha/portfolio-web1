@@ -2,7 +2,7 @@ import { brand } from '../data/content'
 
 const year = new Date().getFullYear()
 
-export default function Footer() {
+export default function Rodape() {
   return (
     <footer className="footer">
       <div className="container">

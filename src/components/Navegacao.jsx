@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { brand, navLinks } from '../data/content'
-import './Nav.css'
+import './Navegacao.css'
 
-export default function Nav() {
+export default function Navegacao() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { brand, projectTypes } from '../data/content'
-import './Contact.css'
+import './Contato.css'
 
 const emptyForm = { name: '', email: '', phone: '', type: '', message: '' }
 const MAX_MESSAGE = 500
@@ -25,7 +25,7 @@ function formatPhone(value) {
   return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`
 }
 
-export default function Contact({ budget }) {
+export default function Contato({ budget }) {
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)

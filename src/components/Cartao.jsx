@@ -1,5 +1,5 @@
-// Card reutilizado nas seções de serviços e de método
-export default function Card({ icon: Icon, title, text, number }) {
+// Cartão reutilizado nas seções de serviços e de método
+export default function Cartao({ icon: Icon, title, text, number }) {
   return (
     <article className="card">
       <div className="card__icon">

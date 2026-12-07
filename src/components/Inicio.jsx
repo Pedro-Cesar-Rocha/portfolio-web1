@@ -1,7 +1,7 @@
 import { hero } from '../data/content'
-import './Hero.css'
+import './Inicio.css'
 
-export default function Hero() {
+export default function Inicio() {
   return (
     <section id="inicio" className="hero">
       <div className="container">

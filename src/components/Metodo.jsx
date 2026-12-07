@@ -1,7 +1,7 @@
 import { steps } from '../data/content'
-import Card from './Card'
+import Cartao from './Cartao'
 
-export default function Method() {
+export default function Metodo() {
   return (
     <section id="metodo" className="section section--soft">
       <div className="container">
@@ -12,7 +12,7 @@ export default function Method() {
 
         <div className="grid">
           {steps.map((step, index) => (
-            <Card
+            <Cartao
               key={step.title}
               number={index + 1}
               icon={step.icon}

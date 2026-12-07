@@ -1,7 +1,7 @@
 import { services } from '../data/content'
-import Card from './Card'
+import Cartao from './Cartao'
 
-export default function Services() {
+export default function Servicos() {
   return (
     <section id="servicos" className="section">
       <div className="container">
@@ -12,7 +12,7 @@ export default function Services() {
 
         <div className="grid">
           {services.map((service) => (
-            <Card key={service.title} icon={service.icon} title={service.title} text={service.text} />
+            <Cartao key={service.title} icon={service.icon} title={service.title} text={service.text} />
           ))}
         </div>
       </div>

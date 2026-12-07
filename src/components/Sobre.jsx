@@ -1,7 +1,7 @@
 import { about } from '../data/content'
-import './About.css'
+import './Sobre.css'
 
-export default function About() {
+export default function Sobre() {
   return (
     <section id="sobre" className="section">
       <div className="container about">
