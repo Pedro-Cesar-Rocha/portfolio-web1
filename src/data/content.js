@@ -20,6 +20,7 @@ export const navLinks = [
   { href: '#servicos', label: 'Serviços' },
   { href: '#metodo', label: 'Como trabalho' },
   { href: '#sobre', label: 'Sobre' },
+  { href: '#orcamento', label: 'Orçamento' },
   { href: '#contato', label: 'Contato' },
 ]
 
@@ -74,6 +75,30 @@ export const steps = [
     text: 'Depois do lançamento, acompanho o uso real e sigo melhorando.',
   },
 ]
+
+// Valores usados no simulador de orçamento (em reais)
+export const estimator = {
+  types: [
+    { id: 'site', label: 'Site institucional', price: 1500 },
+    { id: 'sistema', label: 'Sistema web', price: 4000 },
+    { id: 'automacao', label: 'Automação', price: 2000 },
+    { id: 'painel', label: 'Painel de dados', price: 2500 },
+  ],
+  pricePerPage: 250,
+  maxPages: 20,
+  extras: [
+    { id: 'login', label: 'Login de usuários', price: 800 },
+    { id: 'admin', label: 'Área administrativa', price: 1200 },
+    { id: 'integracao', label: 'Integração com outro sistema', price: 1000 },
+    { id: 'suporte', label: '3 meses de suporte', price: 600 },
+  ],
+  deadlines: [
+    { id: 'normal', label: 'Normal', multiplier: 1 },
+    { id: 'urgente', label: 'Urgente (+30%)', multiplier: 1.3 },
+  ],
+}
+
+export const projectTypes = estimator.types.map((type) => type.label)
 
 export const about = [
   'Sou Pedro Cesar Rocha, desenvolvedor e estudante de Sistemas de Informação. Gosto de entender como uma empresa funciona antes de propor uma solução, porque um bom software é aquele que se encaixa na rotina de quem usa.',
